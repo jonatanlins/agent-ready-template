@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+
+  # Downstream deployments should hook directly into `needs.release.outputs.release_created`
+  # rather than listening to `push: tags`. Git tags created by the default `GITHUB_TOKEN`
+  # do not trigger subsequent GitHub Actions workflows.
+  #
+  # deploy:
+  #   needs: release
+  #   if: ${{ needs.release.outputs.release_created == 'true' }}
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #       with:
+  #         ref: ${{ needs.release.outputs.tag_name }}
+  #     - name: Deploy release
+  #       run: echo "Deploy ${{ needs.release.outputs.tag_name }}"

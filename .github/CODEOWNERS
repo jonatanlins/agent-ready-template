@@ -1,0 +1,7 @@
+# Code Owners
+# Uncomment and replace <username> or <org/team> during initial setup (BOOTSTRAP.md).
+#
+# * @<username>
+# /.github/ @<username>
+# /AGENTS.md @<username>
+# /docs/adr/ @<username>
