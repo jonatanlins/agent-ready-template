@@ -27,7 +27,7 @@ For each requested subproject:
 - **Release Automation (`release-please`):**
   - **Standard product, app, or library:** Update `release-please-config.json` and `.release-please-manifest.json` to match the scaffolded stack(s) and `apps/*` / `packages/*` subprojects (choosing either independent per-package versioning or root-synchronized versioning via `extra-files`), and wire up the `deploy` job in `.github/workflows/release.yml` if applicable.
   - **Throwaway spike or experiment:** If the user explicitly states the repository will never have releases, remove `release-please-config.json`, `.release-please-manifest.json`, and `.github/workflows/release.yml`.
-- **Governance & Metadata:** Configure owners in `.github/CODEOWNERS` and review author/year in `LICENSE` if needed.
+- **License:** Review author/year in `LICENSE` if needed.
 
 ## 4. Document Initial Architecture
 
